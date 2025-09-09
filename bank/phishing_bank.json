@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "label": 1,
+    "category": "Payment Scam",
+    "text": "Your invoice is overdue. Please pay immediately to avoid penalties.",
+    "rationale": "Pressure to pay immediately with vague details."
+  },
+  {
+    "id": 2,
+    "label": 1,
+    "category": "Account Alert",
+    "text": "We noticed unusual login activity. Verify your account now.",
+    "rationale": "Urgency + request for credentials."
+  },
+  {
+    "id": 3,
+    "label": 0,
+    "category": "Legit Bank Notice",
+    "text": "Reminder: Your monthly bank statement is ready in the app.",
+    "rationale": "Normal notification from trusted source."
+  }
+]
