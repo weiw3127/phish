@@ -8,16 +8,13 @@ from phishcheck.scorer import score_knn
 def main():
     ap = argparse.ArgumentParser(description="PhishCheck (EmbeddingGemma + FAISS)")
     ap.add_argument("message", type=str, help="Message text to check")
-    ap.add_argument("--bank", type=str, default="bank/phishing_bank.json", help="Path to example bank JSON")
-    ap.add_argument("--k", type=int, default=3, help="Top-K neighbors")
-    ap.add_argument("--device", type=str, default=None, help='"cpu" or "cuda" (default: auto)')
     args = ap.parse_args()
 
     # load model 
     embedder = Embedder(model_name="google/embeddinggemma-300m")
 
     # Load bank
-    rows = load_bank(args.bank)
+    rows = load_bank(path="bank/phishing_bank.json")
     texts = [r["text"] for r in rows]
     doc_embs = embedder.encode_doc(texts)
 
@@ -28,7 +25,7 @@ def main():
     #encode query
     q = embedder.encode_query(args.message)
     #find k-nearest
-    results = index.knn(q, k=args.k)
+    results = index.knn(q, k=3)
 
     # Score
     scored = score_knn(results)
