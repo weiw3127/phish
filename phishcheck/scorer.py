@@ -4,14 +4,14 @@ from typing import List, Dict, Tuple
 @dataclass
 class MatchExplanation:
     id: int
-    similarity: float   # 0..1 (cosine)
-    label: int          # 1=phish, 0=legit
+    similarity: float   
+    label: int         
     category: str
     rationale: str
 
 @dataclass
 class PhishResult:
-    risk_score: int     # 0..100
+    risk_score: int     
     matches: List[MatchExplanation]
 
 def score_knn(results: List[Tuple[Dict, float]]) -> PhishResult:

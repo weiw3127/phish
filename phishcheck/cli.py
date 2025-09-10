@@ -13,31 +13,29 @@ def main():
     ap.add_argument("--device", type=str, default=None, help='"cpu" or "cuda" (default: auto)')
     args = ap.parse_args()
 
-    # 1) Load model
-    embedder = Embedder(device=args.device)
-    print(f"Loaded EmbeddingGemma on device={args.device or 'auto'}; dim={embedder.dim}")
+    # load model 
+    embedder = Embedder(model_name="google/embeddinggemma-300m")
 
-    # 2) Load bank
+    # Load bank
     rows = load_bank(args.bank)
-
-    # Split into phishing vs legit if you want later; for now one mixed index
     texts = [r["text"] for r in rows]
-    doc_embs = embedder.encode_doc(texts).astype("float32")  # already normalized
+    doc_embs = embedder.encode_doc(texts)
 
-    # 3) Build FAISS index
+    #Build FAISS index
     index = VectorIndex(doc_embs.shape[1])
     index.add(doc_embs, rows)
 
-    # 4) Query → KNN
-    q = embedder.encode_query(args.message).astype("float32")
+    #encode query
+    q = embedder.encode_query(args.message)
+    #find k-nearest
     results = index.knn(q, k=args.k)
 
-    # 5) Score
+    # Score
     scored = score_knn(results)
     print(f"Risk score: {scored.risk_score}/100")
     print("Top matches:")
     for m in scored.matches:
-        print(f"- {m.category}  sim={m.similarity:.2f}  label={m.label}  → {m.rationale}")
+        print(f"- {m.category}  sim={m.similarity:.2f}  label={m.label} -> {m.rationale}")
 
 if __name__ == "__main__":
     main()
